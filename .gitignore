@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Local Claude workspace
+.claude/
+
+# Abandoned CV experiment artifacts (regenerable via scripts/cv-fetch-refs.js)
+refs/
+
+# Captured samples / local runtime files
+captured-items.txt
+ggg-character-sample.json
+inventory-shot.png

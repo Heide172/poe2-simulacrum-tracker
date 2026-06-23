@@ -1,0 +1,58 @@
+{
+  "name": "poe2-sim-tracker",
+  "version": "0.1.0",
+  "description": "Real-time Path of Exile 2 Simulacrum analytics overlay — reads Client.txt and tracks sim runs, deaths, time, today/this-league counters.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev:replay": "electron . --replay",
+    "analyze": "node scripts/analyze.js",
+    "test": "node scripts/test-parser.js && node scripts/test-items.js && node scripts/test-loadout.js && node scripts/test-clipboard.js && node scripts/test-economics.js && node scripts/test-prices.js && node scripts/test-oauth.js && node scripts/test-earnings.js && node scripts/test-poeninja.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win"
+  },
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Heide172/poe2-simulacrum-tracker.git"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "tech.xyloz.poe2simtracker",
+    "productName": "PoE2 Sim Tracker",
+    "npmRebuild": false,
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "scripts/keysender.ps1"
+    ],
+    "asarUnpack": [
+      "scripts/keysender.ps1",
+      "**/*.node"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "PoE2SimTracker-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "PoE2SimTracker-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PoE2SimTracker-${version}-portable.exe"
+    }
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "uiohook-napi": "^1.5.5"
+  }
+}

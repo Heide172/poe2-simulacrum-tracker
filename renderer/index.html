@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>PoE2 Sim Tracker</title>
+</head>
+<body>
+  <div class="overlay" id="overlay">
+    <header class="titlebar">
+      <div class="title">SIMULACRUM<span class="title-sub">tracker</span></div>
+      <div class="status-pill" id="statusPill">…</div>
+      <button class="cap-toggle off" id="btnAutoCap" title="Auto-capture currency on Ctrl+Click">○ CAP</button>
+      <div class="tb-buttons">
+        <button class="tb-btn" id="btnSettings" title="Settings">⚙</button>
+        <button class="tb-btn" id="btnMin" title="Minimize">—</button>
+        <button class="tb-btn tb-close" id="btnClose" title="Close">✕</button>
+      </div>
+    </header>
+
+    <main class="body" id="mainView">
+      <!-- Current run -->
+      <section class="card current" id="currentCard">
+        <div class="current-label" id="currentLabel">NOT IN A SIMULACRUM</div>
+        <div class="current-timer" id="currentTimer">—</div>
+        <div class="current-sub" id="currentSub"></div>
+      </section>
+
+      <!-- Loadout / pre-map waystone reminder -->
+      <section class="card loadout" id="loadoutCard">
+        <div class="lo-main">
+          <span class="lo-icon" id="loIcon">🟠</span>
+          <span class="lo-label" id="loLabel">STAGE WAYSTONE — Ctrl+C</span>
+        </div>
+        <div class="ws-detail" id="loWsDetail"></div>
+        <div class="lo-actions">
+          <button class="lo-btn" id="loCapture" title="Read the clipboard right now">⧉ capture</button>
+          <button class="lo-btn" id="loClearWs" title="Clear the staged waystone">⌫ clear</button>
+        </div>
+      </section>
+
+      <!-- Last run loot breakdown (auto-captured currency, auditable) -->
+      <section class="card loot hidden" id="lootCard">
+        <div class="recent-head">
+          <span class="recent-toggle" id="lootToggle"><span id="lootCaret">▶</span> LAST RUN LOOT · <span id="lootTotal">—</span></span>
+          <button class="lo-btn" id="lootClear" title="Clear captured currency for this run">clear</button>
+        </div>
+        <div class="loot-list hidden" id="lootList"></div>
+      </section>
+
+      <!-- Counters -->
+      <section class="counters">
+        <div class="counter">
+          <div class="counter-head">TODAY</div>
+          <div class="counter-num" id="todayRuns">0</div>
+          <div class="counter-meta"><span class="ok" id="todayDone">0✓</span> <span class="death" id="todayDeaths">0☠</span></div>
+        </div>
+        <div class="counter">
+          <div class="counter-head">LEAGUE</div>
+          <div class="counter-num" id="leagueRuns">0</div>
+          <div class="counter-meta"><span class="ok" id="leagueDone">0✓</span> <span class="death" id="leagueDeaths">0☠</span></div>
+        </div>
+        <div class="counter">
+          <div class="counter-head">DIV/HR</div>
+          <div class="counter-num" id="divPerHour">—</div>
+          <div class="counter-meta">net</div>
+        </div>
+      </section>
+
+      <section class="stats" id="stats">
+        <div><span class="k">avg time</span><span class="v" id="avgTime">—</span></div>
+        <div><span class="k">avg deaths</span><span class="v" id="avgDeaths">—</span></div>
+      </section>
+
+      <!-- Strategy cards — ranked by net div/hour (the north-star metric) -->
+      <section class="strategies">
+        <div class="recent-head">
+          <span>STRATEGIES · net div/hr</span>
+          <span class="recent-hint">ranked by profit</span>
+        </div>
+        <div class="strat-list" id="stratList"></div>
+      </section>
+
+      <section class="recent">
+        <div class="recent-head recent-toggle" id="recentToggle">
+          <span><span id="recentCaret">▶</span> COMPLETED RUNS</span>
+          <span class="recent-hint">div earned · ✕ remove</span>
+        </div>
+        <div class="recent-list hidden" id="recentList"></div>
+      </section>
+    </main>
+
+    <!-- Settings -->
+    <section class="settings hidden" id="settingsView">
+      <h2>Settings</h2>
+      <label class="field">
+        <span>Client.txt path</span>
+        <div class="row">
+          <input type="text" id="cfgLogPath" placeholder="(auto-detect)" />
+          <button id="btnBrowse">Browse…</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>Character (blank = auto)</span>
+        <input type="text" id="cfgCharacter" placeholder="auto-detect" />
+      </label>
+      <label class="field">
+        <span>League start date</span>
+        <input type="date" id="cfgLeague" />
+      </label>
+      <div class="field-row">
+        <label class="field small">
+          <span>Min minutes for ✓</span>
+          <input type="number" id="cfgMinMin" min="0" step="0.5" />
+        </label>
+        <label class="field small">
+          <span>Max deaths for ✓</span>
+          <input type="number" id="cfgMaxDeaths" min="0" step="1" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Simulacrum input cost / run (div) — splinters etc.</span>
+        <input type="number" id="cfgSimCost" min="0" step="0.1" placeholder="0" />
+      </label>
+      <label class="field">
+        <span>Opacity</span>
+        <input type="range" id="cfgOpacity" min="0.3" max="1" step="0.02" />
+      </label>
+      <p class="note">
+        PoE2 logs have no wave counter, so <b>✓ completed</b> is an estimate
+        (few deaths + enough arena time). Override any run with its ✓/✗ badge —
+        manual marks are kept.
+      </p>
+      <div class="row end">
+        <button id="btnSettingsClose" class="primary">Done</button>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <span id="charInfo">—</span>
+      <span id="modeInfo"></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

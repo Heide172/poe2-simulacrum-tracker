@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PoE2 Sim Tracker — Simulacrum profit overlay for Path of Exile 2</title>
+<meta name="description" content="An always-on-top overlay that tracks your Path of Exile 2 Simulacrum runs and computes net divines per hour from real game data." />
+<style>
+  :root {
+    --gold: #c8aa56; --gold-bright: #e6c878; --bg: #0e0d11; --bg2: #1c1921;
+    --line: rgba(200,170,86,.25); --text: #d9d3c7; --muted: #8a8377; --ok: #7fd17f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+  a { color: var(--gold-bright); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+  header { text-align: center; padding: 64px 20px 40px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at top, rgba(200,170,86,.10), transparent 60%); }
+  h1 { font-size: 40px; letter-spacing: 1px; color: var(--gold); }
+  h1 .sub { color: var(--muted); font-weight: 400; font-size: 18px; display: block; margin-top: 6px; letter-spacing: 0; }
+  .tagline { color: var(--text); margin-top: 18px; font-size: 18px; }
+  .cta { display: inline-block; margin-top: 28px; background: var(--gold); color: #14110a; font-weight: 700;
+    padding: 14px 28px; border-radius: 8px; text-decoration: none; font-size: 17px; }
+  .cta:hover { background: var(--gold-bright); }
+  .cta-sub { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  h2 { color: var(--gold); margin: 48px 0 14px; font-size: 24px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  h3 { color: var(--gold-bright); margin: 22px 0 6px; font-size: 17px; }
+  ul { margin: 8px 0 8px 22px; } li { margin: 4px 0; }
+  code, pre { font-family: Consolas, monospace; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; }
+  code { padding: 1px 6px; font-size: 13px; color: var(--gold-bright); }
+  pre { padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card b { color: var(--gold-bright); }
+  .note { border-left: 3px solid var(--line); padding: 8px 14px; color: var(--muted); margin: 12px 0; background: rgba(0,0,0,.2); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 56px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>PoE2 Sim Tracker<span class="sub">Simulacrum profit overlay for Path of Exile 2</span></h1>
+  <p class="tagline">An always-on-top overlay that tracks your <b>Simulacrum</b> runs from the game log
+  and computes <b>net divines per hour</b> — so you can see what your farming is actually worth.</p>
+  <a class="cta" href="https://github.com/Heide172/poe2-simulacrum-tracker/releases/latest">⬇ Download for Windows</a>
+  <div class="cta-sub">Free &amp; open source · Windows x64 · <a href="https://github.com/Heide172/poe2-simulacrum-tracker">View on GitHub</a></div>
+</header>
+
+<div class="wrap">
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><b>Auto run tracking</b><br>Tails <code>Client.txt</code> and reconstructs every Simulacrum run — time, deaths, waves — with no manual logging.</div>
+    <div class="card"><b>Completion detection</b><br>A run counts only when you reach <b>wave 7</b> (The Raven's final line) and return to your hideout. Failed runs are skipped.</div>
+    <div class="card"><b>Auto pricing</b><br>Loadout cost and currency value are priced live from <b>poe2scout</b> + <b>poe.ninja</b>, in divines.</div>
+    <div class="card"><b>Auto loot capture</b><br>Toggle <b>CAP</b>: while you Ctrl+Click loot into your stash, each stack is read and valued automatically.</div>
+    <div class="card"><b>Strategy cards</b><br>Runs are grouped and ranked by <b>net div/hour</b> — the headline metric — so the most profitable setup is obvious.</div>
+    <div class="card"><b>Map readout</b><br>The staged waystone's full stats (rarity, drop, quantity…) are shown live and recorded per run.</div>
+  </div>
+
+  <h2>Install &amp; run</h2>
+  <ol style="margin-left:22px">
+    <li><a href="https://github.com/Heide172/poe2-simulacrum-tracker/releases/latest">Download the installer</a> (<code>PoE2SimTracker-Setup-x.y.z.exe</code>) and run it.</li>
+    <li>Unsigned app → Windows SmartScreen shows a warning: click <b>More info → Run anyway</b>.</li>
+    <li>Launch <b>PoE2 Sim Tracker</b>. It auto-detects <code>Client.txt</code> in the usual Steam / standalone paths.</li>
+    <li>Run PoE2 in <b>Windowed Fullscreen</b> so the overlay can draw over it.</li>
+  </ol>
+  <div class="note">No <code>Client.txt</code> found? Open ⚙ Settings → <b>Browse…</b> and point it at
+  <code>…\Path of Exile 2\logs\Client.txt</code>.</div>
+
+  <h2>Using it</h2>
+  <h3>Track profit</h3>
+  <ul>
+    <li>Stage a waystone with <b>Ctrl+C</b> in-game — its stats show in the loadout card and are saved to the run.</li>
+    <li>Enable <b>CAP</b> (titlebar) to auto-capture dumped currency, or type divines earned into a run's field.</li>
+    <li>Watch <b>DIV/HR</b> and the <b>Strategies</b> list update as completed runs accrue.</li>
+  </ul>
+  <h3>Notes</h3>
+  <ul>
+    <li>Only <b>completed</b> runs are counted; the <b>✕</b> on a run removes a false positive.</li>
+    <li>Prices need an internet connection (poe2scout + poe.ninja, current league auto-detected).</li>
+    <li>Settings, prices and per-run data live in <code>%APPDATA%\poe2-sim-tracker\</code>.</li>
+  </ul>
+
+  <h2>Build from source</h2>
+  <pre>git clone https://github.com/Heide172/poe2-simulacrum-tracker.git
+cd poe2-simulacrum-tracker
+npm install
+npm start            # run the overlay
+npm test             # unit tests
+npm run dist:win     # build the installer into dist/</pre>
+
+  <footer>
+    Not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 is a trademark of GGG.<br>
+    Prices via <a href="https://poe2scout.com">poe2scout</a> and <a href="https://poe.ninja/poe2/economy">poe.ninja</a>.
+  </footer>
+</div>
+</body>
+</html>
